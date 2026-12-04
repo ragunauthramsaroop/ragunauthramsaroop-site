@@ -1,5 +1,5 @@
 {
-  "generated": "03 December 2026",
+  "generated": "04 December 2026",
   "algorithm": "SHA-256",
   "resources": [
     {
@@ -178,9 +178,9 @@
     },
     {
       "path": "/index.html",
-      "sha256": "e249a351f8859c524b250a99e07bcee0ab23255bd8f55678c379070291f00650",
-      "bytes": 24958,
-      "generated": "23 November 2026"
+      "sha256": "ee37f0059eec67d0cf8a771d91c25cb4117b4c454f6256126de106f9d22d8425",
+      "bytes": 27904,
+      "generated": "04 December 2026"
     },
     {
       "path": "/resume.html",
