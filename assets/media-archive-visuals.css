@@ -14,3 +14,5 @@
 .rr-media-archive #media-coverage>details>summary{cursor:pointer;color:#f4e9d0;padding:10px 0}
 .rr-media-archive #media-coverage h1{font-family:Georgia,serif;font-weight:400;line-height:1.1;font-size:clamp(32px,5vw,64px);margin:.2em 0}
 @media(max-width:680px){.rr-media-archive #media-coverage>.flag-speaking__next{grid-template-columns:minmax(0,1fr)}#media-coverage .flag-speaking__talk{min-width:0}#media-coverage .rr-media-visual figcaption{font-size:10px}}
+
+#media-coverage .rr-media-visual--original .rr-media-image-link{background:#e7ba0c}#media-coverage .rr-media-visual--original img{aspect-ratio:300/291;width:min(100%,360px);height:auto;margin:auto;object-fit:contain}
