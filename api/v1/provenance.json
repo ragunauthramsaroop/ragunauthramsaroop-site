@@ -1,5 +1,5 @@
 {
-  "generated": "04 December 2026",
+  "generated": "05 December 2026",
   "algorithm": "SHA-256",
   "resources": [
     {
@@ -130,9 +130,9 @@
     },
     {
       "path": "/assets/search-index.json",
-      "sha256": "be165edc2f9d11f0cc3d8c640a3bf18a2c38f49f8dd20f06208db29af30827d7",
-      "bytes": 355284,
-      "generated": "24 November 2026"
+      "sha256": "b62a5bec0a67dea827e2ac3146890be4df96cfb1a9dc2e512e9fc80fdc6809d4",
+      "bytes": 355291,
+      "generated": "05 December 2026"
     },
     {
       "path": "/api/v1/capabilities.json",
