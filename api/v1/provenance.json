@@ -130,8 +130,8 @@
     },
     {
       "path": "/assets/search-index.json",
-      "sha256": "27656458dcb320978ccddba935b342a5b7830da0decaebc825ffda2f3f0efe34",
-      "bytes": 357090,
+      "sha256": "4f2709f3a89f5955d7a1c5d7a53d3a6e8621cc27c05a900e0beccdd8f7735f84",
+      "bytes": 357093,
       "generated": "05 December 2026"
     },
     {
@@ -178,8 +178,8 @@
     },
     {
       "path": "/index.html",
-      "sha256": "b47e28e68d8d19a03c3d271ae71d31562c09c0542a1eb5350bd0804cd47404d9",
-      "bytes": 40798,
+      "sha256": "33515f1e89260b59b03cf3c6100736f2b94a1ac3c92201f71d825f7acd798b01",
+      "bytes": 31642,
       "generated": "05 December 2026"
     },
     {
