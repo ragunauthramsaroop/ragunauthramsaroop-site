@@ -184,6 +184,12 @@ function render(){
  const valid=Number.isInteger(n)&&n>0&&n<=1e8&&Number.isFinite(b)&&b>=0&&b<=1e6;
  const has=Number.isFinite(p)&&p>0&&p<=1e6;
  const v=valid&&has?n*(p-b):NaN;
+ const comparison=$("chart-award-market-comparison");
+ comparison.hidden=!isManual;
+ const marketN=num(shared),marketValid=validQty(marketN)&&Number.isFinite(b)&&b>=0&&b<=1e6;
+ const marketP=usable?observation.price:NaN;
+ put("chart-award-compare-payout",marketValid&&Number.isFinite(marketP)?usd(marketN*(marketP-b)):"—");
+ put("chart-award-compare-price",usable?money(marketP)+" · "+timeFmt.format(new Date(observation.ts))+" HKT":"Market comparison withheld: missing, archived or stale source.");
  put("chart-award-price",has?money(p):"—");put("chart-award-basis",money(b));
  put("chart-award-payout",valid?(has?(fxValid?usd(v):"Enter FX rate"):(isManual?"Enter stock price":"Awaiting price")):"Enter shares");
  put("chart-award-payout-hkd",valid&&has?money(v)+" equivalent":"—");
