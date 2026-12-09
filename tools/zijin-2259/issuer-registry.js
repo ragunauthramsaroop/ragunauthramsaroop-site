@@ -1,11 +1,19 @@
-/* Curated official HKEX issuer disclosure registry, reviewed 23 Nov 2026.
+/* Curated official HKEX issuer disclosure registry, reviewed 9 Dec 2026.
  * No crawling, no private grants, no derived market data.
  * Filing date is a publication date, not the underlying reporting period.
  */
 (function(root){"use strict";
-const REGISTRY_DATE="2026-11-23";
+const REGISTRY_DATE="2026-12-09";
 const OFFICIAL_REGISTER="https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000274494";
 const DATA=[
+{
+  "date": "2026-12-03",
+  "category": "Share capital",
+  "title": "November 2026 Monthly Securities Return",
+  "scope": "Month ended 30 November 2026; statutory issuer return, not audited financial statements; pp. 2, 7",
+  "detail": "November closing ordinary shares: 2,679,956,300, with no treasury shares. The 3,617,000 increase matches the 13 November scheme issuance to the trustee; no additional movement is indicated. Published 17:02 HKT. Aggregate issuer data, not individual entitlement.",
+  "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301198.pdf"
+},
   {
     "date": "2026-11-13",
     "category": "Share capital",
@@ -73,7 +81,7 @@ const DATA=[
 ];
 const records=Object.freeze(DATA.map(item=>Object.freeze(item)));
 const fmt=new Intl.NumberFormat("en-GB",{maximumFractionDigits:4});
-const CAPITAL=Object.freeze({date:"2026-11-13",opening:2676339300,issued:3617000,closing:2679956300,awardParticipants:255,otherEmployees:252,directors:3,issuePriceHKD:87.48,
+const CAPITAL=Object.freeze({date:"2026-11-13",opening:2676339300,issued:3617000,closing:2679956300,awardParticipants:255,otherEmployees:252,directors:3,issuePriceHKD:87.48,confirmedThrough:"2026-11-30",confirmationPublished:"2026-12-03",treasuryShares:0,monthlySource:"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301198.pdf",
 source:"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300646.pdf",
 grantSource:"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201384.pdf"});
 const categories=Object.freeze(["All","Results","Share capital","Share scheme","Corporate action","Governance"]);
@@ -107,7 +115,8 @@ function plainBrief(items=records){
  "SHARE-CAPITAL MOVEMENT | 13 NOV 2026",
  "Opening shares (31 Oct): "+x.opening.toLocaleString("en-GB"),
  "New shares issued to trustee (13 Nov): "+x.issued.toLocaleString("en-GB"),
- "Closing shares (13 Nov): "+x.closing.toLocaleString("en-GB"),
+ "Closing shares (13 Nov; confirmed at 30 Nov): "+x.closing.toLocaleString("en-GB"),
+ "Monthly confirmation (3 Dec; pp. 2, 7): "+x.monthlySource,
  "Change / opening shares: "+x.issuedPctOfOpening.toFixed(4)+"%",
  "Company-wide awards announced (12 Nov): "+x.issued.toLocaleString("en-GB")+" shares / "+x.awardParticipants+" participants; subject to acceptance.",
  "These are issuer aggregates. They do not establish an individual's grant, vesting, tax treatment or cash entitlement.",
