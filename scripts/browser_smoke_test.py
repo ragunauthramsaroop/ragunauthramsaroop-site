@@ -120,7 +120,8 @@ def main():
 
             page.goto(base + "/resume.html", wait_until="domcontentloaded")
             expect(page.locator(".cv-metric").filter(has_text="Jul 2014").first).to_be_visible()
-            expect(page.locator("body")).to_contain_text("Jul 2014–May 2019")
+            expect(page.locator("body")).to_contain_text("Scotiabank Guyana")
+            expect(page.locator("body")).to_contain_text("2016–2019")
             expect(page.locator("body")).not_to_contain_text("Jun 2014–May 2019")
             results.append("PASS year-only homepage milestone with detailed career chronology in executive CV")
 
