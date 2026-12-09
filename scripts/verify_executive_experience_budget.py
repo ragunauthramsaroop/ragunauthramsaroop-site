@@ -41,7 +41,8 @@ for lens in ('board', 'recruiter', 'speaker'):
     assert f'href="/briefing/?lens={lens}"' in experience
 assert '12+' not in home and '12+' not in experience and '12+' not in cv
 assert '<strong>2014</strong><span>Professional career begins</span>' in home and 'Jul 2014' in experience and 'Jul 2014' in cv
-assert 'Jul 2014–May 2019' in cv
+assert cv.count('Professional career begins') >= 2 and 'Jul 2014' in cv
+assert 'Scotiabank Guyana' in cv and cv.count('2016–2019') >= 2
 assert 'Jun 2014–May 2019' not in cv
 assert '<strong>2016</strong><span>Career record begins' not in home
 assert '<b>2016</b><small>Career record begins' not in experience
