@@ -145,6 +145,7 @@ async function run(){
     assert.match(await page.locator('#stress-readout').textContent(),/3,000/);
   });
   await check('Private award calculator and Monte Carlo spread work',async()=>{
+    await page.locator('#settlement-currency').selectOption('HKD');
     await page.locator('#shares').fill('100');
     await waitFor(page,()=>!!document.querySelector('#award-quant-chart svg'),'private payoff chart');
     const text=(await page.locator('#award-quant-median').textContent()).trim();
@@ -164,6 +165,7 @@ async function run(){
     await page.locator('#charge').fill('0');
   });
   await check('Chart award manual scenario preserves market observation and uses independent quantity',async()=>{
+    await page.locator('#strike').fill('87.48');
     await page.locator('#chart-award-shares').fill('100');
     await page.locator('#chart-award-mode-manual').click();
     await page.locator('#chart-award-manual-shares').fill('200');
