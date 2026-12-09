@@ -176,10 +176,14 @@ async function run(){
     assert.match(await page.locator('#chart-award-payout').textContent(),/833\.85/);
     assert.match(await page.locator('#chart-award-cost').textContent(),/2,243\.08/);
     assert.match(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+    assert.equal(await page.locator('#chart-award-market-comparison').isVisible(),true);
+    assert.match(await page.locator('#chart-award-compare-price').textContent(),/HK\$/);
+    assert.notEqual(await page.locator('#chart-award-compare-payout').textContent(),'—');
     assert.equal(await page.locator('#shares').inputValue(),'100');
     await page.locator('#chart-award-mode-market').click();
     assert.equal(await page.locator('#chart-award-shares').inputValue(),'100');
     assert.doesNotMatch(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+    assert.equal(await page.locator('#chart-award-market-comparison').isVisible(),false);
   });
   await check('Private eligibility screening responds to ROE and employment conditions',async()=>{
     await page.locator('#elig-roe-2026').fill('15');
@@ -269,13 +273,16 @@ async function run(){
     await page.setViewportSize({width:1440,height:900});
     await page.locator('#chart-award-mode-market').click();
     await page.locator('#chart-award-clear').click();
-    await page.locator('#chart-award-shares').fill('123');
+    const requests=[];const observe=req=>requests.push(req.url()+' '+(req.postData()||''));
+    page.on('request',observe);
+    await page.locator('#chart-award-shares').fill('7654321');
     assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
-    await page.locator('#chart-award-save').click();
-    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),'123');
+    await page.locator('#chart-award-save').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),'7654321');
     assert.equal(await page.locator('#shares').getAttribute('readonly'),'');
     await page.reload({waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>document.querySelector('#shares')?.value==='123');
+    await page.waitForFunction(()=>document.querySelector('#shares')?.value==='7654321');
     await page.locator('#chart-award-save').click();
     assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
     assert.equal(await page.locator('#shares').isEditable(),true);
@@ -283,6 +290,8 @@ async function run(){
     await page.locator('#chart-award-clear').click();
     assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
     assert.equal(await page.locator('#shares').inputValue(),'');
+    page.off('request',observe);
+    assert.ok(requests.every(url=>!url.includes('7654321')&&!url.includes('zgi.private.award.quantity.v1')),'private share quantity must not be transmitted');
   });
   await check('No runtime exceptions',async()=>{assert.deepEqual(errors,[])});
  }finally{await browser.close()}
