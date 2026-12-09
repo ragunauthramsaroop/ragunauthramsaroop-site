@@ -265,6 +265,25 @@ async function run(){
     assert.deepEqual(order.ids.slice(0,10),['overview','charting','technicals','risk-lab','scenarios','mines','settlement','evidence','news','sources']);
     for(const [key,value] of Object.entries(order))if(!['ids','active'].includes(key))assert.equal(value,true,key);
   });
+  await check('Optional saved share quantity is device-local, editable and removable',async()=>{
+    await page.setViewportSize({width:1440,height:900});
+    await page.locator('#chart-award-mode-market').click();
+    await page.locator('#chart-award-clear').click();
+    await page.locator('#chart-award-shares').fill('123');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    await page.locator('#chart-award-save').click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),'123');
+    assert.equal(await page.locator('#shares').getAttribute('readonly'),'');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.querySelector('#shares')?.value==='123');
+    await page.locator('#chart-award-save').click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    assert.equal(await page.locator('#shares').isEditable(),true);
+    await page.locator('#chart-award-save').click();
+    await page.locator('#chart-award-clear').click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    assert.equal(await page.locator('#shares').inputValue(),'');
+  });
   await check('No runtime exceptions',async()=>{assert.deepEqual(errors,[])});
  }finally{await browser.close()}
  console.log('E2E checks: '+passed+' passed, '+failures.length+' failed');
