@@ -314,3 +314,14 @@ test('Pro interface keeps market integrity and local assumptions explicit',()=>{
  assert.match(api,/bars:ohlc\.slice\(interval==="15m"\?-1600:-440\)/);
  assert.doesNotMatch(readFileSync(root+'pro.js','utf8'),/fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
 });
+
+test("dashboard restricts executable resources, browser connections and form submission",()=>{
+ const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ assert.ok(policy);
+ assert.match(policy,/script-src 'self';/);
+ assert.match(policy,/object-src 'none';/);
+ assert.match(policy,/form-action 'none'/);
+ assert.ok(policy.includes("connect-src 'self' https://zijin-2259-intelligence.vercel.app;"));
+ assert.doesNotMatch(policy,/unsafe-eval/);
+ assert.match(html,/name="referrer" content="no-referrer"/);
+});
