@@ -1,5 +1,5 @@
 {
-  "generated": "08 December 2026",
+  "generated": "09 December 2026",
   "algorithm": "SHA-256",
   "resources": [
     {
@@ -130,9 +130,9 @@
     },
     {
       "path": "/assets/search-index.json",
-      "sha256": "3bdfe2215bb4bb4c35a20747edf7bd4f8e0f13105b10d2cd8da8be4351de75ca",
-      "bytes": 357090,
-      "generated": "05 December 2026"
+      "sha256": "a856507824f6a65c6acf2d776f7724ffaab573afbb3857c8961ff570bb017d0c",
+      "bytes": 357091,
+      "generated": "09 December 2026"
     },
     {
       "path": "/api/v1/capabilities.json",
@@ -178,15 +178,15 @@
     },
     {
       "path": "/index.html",
-      "sha256": "a7778344e319e4e8ce74cf3c5067401d7539be907ef1fe91cd363510b51b6416",
-      "bytes": 29739,
-      "generated": "05 December 2026"
+      "sha256": "ed5efe69e9b152ec202e701d0500ec7f56e2316964652c4d5cd6147812ab9a02",
+      "bytes": 24916,
+      "generated": "09 December 2026"
     },
     {
       "path": "/resume.html",
-      "sha256": "a872965c77d11fe7f87bde948fb365208506f3a9f63033da48276408d714cf7c",
-      "bytes": 35667,
-      "generated": "05 December 2026"
+      "sha256": "7448a39462610adb2fb6b1d7745c83393f840f6e5126ebdc25f1b541a824dac5",
+      "bytes": 35699,
+      "generated": "09 December 2026"
     },
     {
       "path": "/data/public-profile.json",
