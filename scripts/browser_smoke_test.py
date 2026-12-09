@@ -165,7 +165,7 @@ def main():
             page.set_viewport_size({"width": 1280, "height": 900})
             page.goto(base + "/experience/", wait_until="load")
             expect(page.locator(".orientation-foot")).to_contain_text("Jul 2014")
-            expect(page.locator(".timeline-year").first).to_have_text("2014–19")
+            expect(page.locator(".timeline-year").first).to_have_text("2014–2020")
             expect(page.locator("h1")).to_contain_text("decisions meet")
             # Decision-first links, real content, and user motion control.
             expect(page.locator('.route-bridge__choices a')).to_have_count(3)
