@@ -25,7 +25,7 @@ function observe(p,t,prev){
  if(!positive(p)||!finite(t)||t>Date.now()+300000)return;
  if(!latest||t>=latest.t)latest={p,t,prev:positive(prev)?prev:latest?.prev};
 }
-function fresh(){return latest&&Date.now()-latest.t<=7*86400000;}
+function fresh(){return latest&&root.ZGIResearchGate?.assessFeed(feeds?.stock,"2259.HK").usable===true&&Date.now()-latest.t<=7*86400000;}
 function award(){
  const n=val("pro-shares"),b=val("strike"),fx=val("chart-award-fx"),fees=val("charge"),goal=val("pro-goal");
  const data=fresh()?gross(n,latest.p,b,fx,fees):null;
@@ -72,7 +72,7 @@ $("pro-clear")?.addEventListener("click",()=>{for(const id of ["pro-shares","pro
 document.querySelectorAll("#pro-workbench input,#pro-valuation input").forEach(e=>e.addEventListener("input",update));
 for(const id of ["strike","charge","chart-award-fx"])$(id)?.addEventListener("input",update);
 $("reset-model")?.addEventListener("click",update);
-document.addEventListener("zgi:market",e=>{feeds=e.detail;const s=feeds?.stock;if(root.ZGIResearchGate?.assessFeed(s,"2259.HK").usable){observe(s.regularMarketPrice,Date.parse(s.providerQuoteTime),s.previousClose);if(latest&&positive(s.previousClose))latest.prev=s.previousClose;}update();});
-document.addEventListener("zgi:chart",e=>{const d=e.detail,b=d?.bars?.at(-1);if(d?.interval==="15m"&&!d.archive&&b)observe(b.c,b.t*1000,feeds?.stock?.previousClose);update();});
+document.addEventListener("zgi:market",e=>{feeds=e.detail;const s=feeds?.stock;latest=null;if(root.ZGIResearchGate?.assessFeed(s,"2259.HK").usable){observe(s.regularMarketPrice,Date.parse(s.providerQuoteTime),s.previousClose);}update();});
+// Chart events are presentation events, not validated source envelopes. The valuation and award workbench deliberately uses validated daily feed observations only.
 setInterval(update,60000);update();
 })(typeof window!=="undefined"?window:null);

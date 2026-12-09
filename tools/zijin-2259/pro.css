@@ -15,3 +15,6 @@
 .pro-panel :focus-visible{outline:2px solid #e8ca95;outline-offset:3px}
 @media(max-width:600px){.pro-panel{padding:12px}.pro-table{font-size:10px}.pro-table td,.pro-table th{padding:6px 3px}}
 @media(prefers-reduced-motion:reduce){.pro-panel *{scroll-behavior:auto!important;animation:none!important}}
+
+/* Institutional economics: scroll contained within the table on small screens. */
+.zgi-econ-scroll{max-width:100%;overflow-x:auto}.zgi-econ-table{min-width:390px}.zgi-econ-table caption{color:#bdcbd8;text-align:left;padding:8px 0;font-size:12px}.zgi-econ-table th[scope="row"]{font-weight:600}.zgi-econ-negative{color:#ffb4b4}.zgi-econ-table td:nth-child(3){background:#1b2a37}#zgi-economics input:focus-visible{outline:2px solid #e8ca95;outline-offset:2px}

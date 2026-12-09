@@ -60,8 +60,10 @@ jobs:
           node --check tools/zijin-2259/portfolio.js
           node --check tools/zijin-2259/risk-award.js
           node --check tools/zijin-2259/manual-quote.js
+          node --check tools/zijin-2259/pro.js
+          node --check tools/zijin-2259/institutional-economics.js
       - name: Verify market sources, privacy and calculator rules
-        run: node --test tests/zijin-dashboard.test.mjs tests/zijin-quant.test.mjs tests/zijin-licensed-feed.test.mjs tests/zijin-market-integrity.test.mjs tests/zijin-source-gate.test.mjs tests/zijin-disclosures.test.mjs
+        run: node --test tests/zijin-dashboard.test.mjs tests/zijin-quant.test.mjs tests/zijin-licensed-feed.test.mjs tests/zijin-market-integrity.test.mjs tests/zijin-source-gate.test.mjs tests/zijin-disclosures.test.mjs tests/zijin-institutional.test.mjs
       - name: Verify HTTP-free static paths
         run: |
           test -s tools/zijin-2259/index.html
