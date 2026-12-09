@@ -9,8 +9,8 @@ const app=readFileSync(BASE+"issuer-ui.js","utf8");
 const css=readFileSync(BASE+"issuer-dossier.css","utf8");
 
 test("every editorial filing has a verifiable official 02259 HKEX PDF target and stable order",()=>{
- assert.equal(Registry.records.length,8);
- assert.equal(Registry.REGISTRY_DATE,"2026-11-23");
+ assert.equal(Registry.records.length,9);
+ assert.equal(Registry.REGISTRY_DATE,"2026-12-09");
  assert.match(Registry.OFFICIAL_REGISTER,/stockId=1000274494/);
  const urls=new Set(),dates=[];
  for(const record of Registry.records){
@@ -31,6 +31,12 @@ test("issuer 13 Nov 2026 share-capital return reconciles and avoids personal awa
  assert.equal(x.opening,2676339300);
  assert.equal(x.issued,3617000);
  assert.equal(x.closing,2679956300);
+ assert.equal(x.confirmedThrough,"2026-11-30");
+ assert.equal(x.confirmationPublished,"2026-12-03");
+ assert.equal(x.treasuryShares,0);
+ assert.match(x.monthlySource,/2026120301198[.]pdf$/);
+ assert.equal(Registry.records[0].url,x.monthlySource);
+ assert.match(Registry.records[0].scope,/not audited financial statements/);
  assert.equal(x.opening+x.issued,x.closing);
  assert.equal(x.issuedPctOfOpening.toFixed(4),"0.1351");
  assert.equal(x.awardParticipants,255);
@@ -42,7 +48,7 @@ test("issuer 13 Nov 2026 share-capital return reconciles and avoids personal awa
 });
 
 test("filter category and search only curated source records, no arbitrary provider inputs",()=>{
- assert.equal(Registry.filterFilings().length,8);
+ assert.equal(Registry.filterFilings().length,9);
  assert.equal(Registry.filterFilings("award","Share scheme").length,1);
  assert.equal(Registry.filterFilings("2026-10","All").length,2);
  assert.equal(Registry.filterFilings("results","Results").length,3);
@@ -55,7 +61,7 @@ test("filter category and search only curated source records, no arbitrary provi
 test("local cited briefing is source-only, period-specific and does not contain private user inputs",()=>{
  const brief=Registry.plainBrief(Registry.filterFilings("Allied"));
  assert.match(brief,/CURATED|Curated/);
- assert.match(brief,/2026-11-23/);
+ assert.match(brief,/2026-12-09/);
  assert.match(brief,/3,617,000/);
  assert.match(brief,/0\.1351%/);
  assert.match(brief,/255 participants/);
