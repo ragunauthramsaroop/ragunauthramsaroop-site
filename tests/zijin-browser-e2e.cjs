@@ -70,8 +70,10 @@ async function run(){
     assert.match(await page.locator('#live-kpi-2259-asof').textContent(),/HKT/);
   });
   await check('Official HKEX disclosure desk filters only curated issuer records',async()=>{
-    assert.equal(await page.locator('#issuer-filings-list .issuer-filing-card').count(),8);
+    assert.equal(await page.locator('#issuer-filings-list .issuer-filing-card').count(),9);
     assert.match(await page.locator('#issuer-shares-issued').textContent(),/3,617,000/);
+    assert.match(await page.locator('#issuer-verified-at').textContent(),/2026-11-30/);
+    assert.match(await page.locator('#issuer-filings-list a.issuer-filing-source').first().getAttribute('href'),/2026120301198\.pdf$/);
     assert.match(await page.locator('#issuer-shares-percent').textContent(),/0\.1351%/);
     await page.locator('button[data-issuer-filter="Share scheme"]').click();
     assert.equal(await page.locator('#issuer-filings-list .issuer-filing-card').count(),2);
@@ -81,7 +83,7 @@ async function run(){
     assert.match(official,/^https:\/\/www1\.hkexnews\.hk\/listedco\/listconews\/sehk\//);
     await page.locator('#issuer-filing-search').fill('');
     await page.locator('button[data-issuer-filter="All"]').click();
-    assert.equal(await page.locator('#issuer-filings-list .issuer-filing-card').count(),8);
+    assert.equal(await page.locator('#issuer-filings-list .issuer-filing-card').count(),9);
   });
   await check('Initial chart follows newest delayed 15-minute bars without auto replay',async()=>{
     await waitFor(page,()=>/15-MINUTE OHLC/.test(document.querySelector('#market-chart-status')?.textContent||''),'default delayed 15-minute chart');
@@ -145,6 +147,7 @@ async function run(){
     assert.match(await page.locator('#stress-readout').textContent(),/3,000/);
   });
   await check('Private award calculator and Monte Carlo spread work',async()=>{
+    await page.locator('#settlement-currency').selectOption('HKD');
     await page.locator('#shares').fill('100');
     await waitFor(page,()=>!!document.querySelector('#award-quant-chart svg'),'private payoff chart');
     const text=(await page.locator('#award-quant-median').textContent()).trim();
@@ -162,6 +165,25 @@ async function run(){
     const coverDisplayed=parseInt((await page.locator('#shares-to-sell').textContent()).split('/')[0].replace(/,/g,'').trim(),10);
     assert.equal(coverDisplayed,coverExpected,'whole share sales must fund entered fees as well as purchase');
     await page.locator('#charge').fill('0');
+  });
+  await check('Chart award manual scenario preserves market observation and uses independent quantity',async()=>{
+    await page.locator('#strike').fill('87.48');
+    await page.locator('#chart-award-shares').fill('100');
+    await page.locator('#chart-award-mode-manual').click();
+    await page.locator('#chart-award-manual-shares').fill('200');
+    await page.locator('#chart-award-manual-price').fill('120');
+    await page.locator('#chart-award-fx').fill('7.8');
+    assert.match(await page.locator('#chart-award-payout').textContent(),/833\.85/);
+    assert.match(await page.locator('#chart-award-cost').textContent(),/2,243\.08/);
+    assert.match(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+    assert.equal(await page.locator('#chart-award-market-comparison').isVisible(),true);
+    assert.match(await page.locator('#chart-award-compare-price').textContent(),/HK\$/);
+    assert.notEqual(await page.locator('#chart-award-compare-payout').textContent(),'—');
+    assert.equal(await page.locator('#shares').inputValue(),'100');
+    await page.locator('#chart-award-mode-market').click();
+    assert.equal(await page.locator('#chart-award-shares').inputValue(),'100');
+    assert.doesNotMatch(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+    assert.equal(await page.locator('#chart-award-market-comparison').isVisible(),false);
   });
   await check('Private eligibility screening responds to ROE and employment conditions',async()=>{
     await page.locator('#elig-roe-2026').fill('15');
@@ -246,6 +268,30 @@ async function run(){
     assert.equal(order.active,true);
     assert.deepEqual(order.ids.slice(0,10),['overview','charting','technicals','risk-lab','scenarios','mines','settlement','evidence','news','sources']);
     for(const [key,value] of Object.entries(order))if(!['ids','active'].includes(key))assert.equal(value,true,key);
+  });
+  await check('Optional saved share quantity is device-local, editable and removable',async()=>{
+    await page.setViewportSize({width:1440,height:900});
+    await page.locator('#chart-award-mode-market').click();
+    await page.locator('#chart-award-clear').click();
+    const requests=[];const observe=req=>requests.push(req.url()+' '+(req.postData()||''));
+    page.on('request',observe);
+    await page.locator('#chart-award-shares').fill('7654321');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    await page.locator('#chart-award-save').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),'7654321');
+    assert.equal(await page.locator('#shares').getAttribute('readonly'),'');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>document.querySelector('#shares')?.value==='7654321');
+    await page.locator('#chart-award-save').click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    assert.equal(await page.locator('#shares').isEditable(),true);
+    await page.locator('#chart-award-save').click();
+    await page.locator('#chart-award-clear').click();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('zgi.private.award.quantity.v1')),null);
+    assert.equal(await page.locator('#shares').inputValue(),'');
+    page.off('request',observe);
+    assert.ok(requests.every(url=>!url.includes('7654321')&&!url.includes('zgi.private.award.quantity.v1')),'private share quantity must not be transmitted');
   });
   await check('No runtime exceptions',async()=>{assert.deepEqual(errors,[])});
  }finally{await browser.close()}

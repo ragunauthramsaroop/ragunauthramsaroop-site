@@ -249,11 +249,12 @@ test("Source-confidence terminal preserves source identity and browser-only priv
 
 test("authorised real-time BMP snapshot is prominently linked only to vendor homepage",()=>{
  assert.match(html,/id="desk-authorised-live"/);
- assert.match(html,/OPEN ET NET · SEARCH 02259 \/ 02899/);
+ assert.match(html,/OPEN REAL-TIME SNAPSHOT SERVICE · SEARCH 02259 \/ 02899/);
  assert.match(html,/02259/);
  assert.match(html,/02899/);
  assert.match(html,/href="https:\/\/www\.etnet\.com\.hk\/www\/eng\/stocks\/realtime\/index\.php"/);
- assert.match(html,/motion-authorised-live[^>]*href="https:\/\/content\.etnet\.com\.hk\/content\/cpyrevamp\/eng\/stock_quote\.php\?code=02259"[^>]*>OPEN ZIJIN GOLD QUOTE \(DELAYED\)/);
+ assert.match(html,/motion-authorised-live[^>]*href="https:\/\/www\.etnet\.com\.hk\/www\/eng\/stocks\/realtime\/index\.php"[^>]*>OPEN AUTHORISED LIVE SNAPSHOT/);
+ assert.doesNotMatch(html,/href="https:\/\/content\.etnet\.com\.hk\/[^"]*stock_quote/);
  assert.doesNotMatch(html,/href="https:\/\/www\.etnet\.com\.hk\/www\/eng\/stocks\/realtime\/[^"]*\?/);
  assert.match(html,/DELAYED-PROVIDER CHECK EVERY 3 MINUTES/);
 });
@@ -287,7 +288,7 @@ test("default chart follows newest provider-delayed 15-minute bars, not a simula
  assert.match(motion,/archive:false,playing:false,following:true/);
  assert.match(html,/id="motion-follow" aria-pressed="true"/);
  assert.match(html,/id="motion-replay-toggle" aria-pressed="false"/);
- assert.match(html,/OPEN ZIJIN GOLD QUOTE \(DELAYED\)/);
+ assert.match(html,/OPEN AUTHORISED LIVE SNAPSHOT/);
  assert.match(html,/href="https:\/\/www\.etnet\.com\.hk\/www\/eng\/stocks\/realtime\/index\.php"/);
 });
 
@@ -312,4 +313,15 @@ test('Pro interface keeps market integrity and local assumptions explicit',()=>{
  assert.match(motion,/function stopFrame/);
  assert.match(api,/bars:ohlc\.slice\(interval==="15m"\?-1600:-440\)/);
  assert.doesNotMatch(readFileSync(root+'pro.js','utf8'),/fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/);
+});
+
+test("dashboard restricts executable resources, browser connections and form submission",()=>{
+ const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ assert.ok(policy);
+ assert.match(policy,/script-src 'self';/);
+ assert.match(policy,/object-src 'none';/);
+ assert.match(policy,/form-action 'none'/);
+ assert.ok(policy.includes("connect-src 'self' https://zijin-2259-intelligence.vercel.app;"));
+ assert.doesNotMatch(policy,/unsafe-eval/);
+ assert.match(html,/name="referrer" content="no-referrer"/);
 });

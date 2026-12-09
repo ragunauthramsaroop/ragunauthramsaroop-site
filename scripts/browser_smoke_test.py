@@ -120,7 +120,8 @@ def main():
 
             page.goto(base + "/resume.html", wait_until="domcontentloaded")
             expect(page.locator(".cv-metric").filter(has_text="Jul 2014").first).to_be_visible()
-            expect(page.locator("body")).to_contain_text("Jul 2014–May 2019")
+            expect(page.locator("body")).to_contain_text("Scotiabank Guyana")
+            expect(page.locator("body")).to_contain_text("2016–2019")
             expect(page.locator("body")).not_to_contain_text("Jun 2014–May 2019")
             results.append("PASS year-only homepage milestone with detailed career chronology in executive CV")
 
@@ -164,7 +165,7 @@ def main():
             page.set_viewport_size({"width": 1280, "height": 900})
             page.goto(base + "/experience/", wait_until="load")
             expect(page.locator(".orientation-foot")).to_contain_text("Jul 2014")
-            expect(page.locator(".timeline-year").first).to_have_text("2014–19")
+            expect(page.locator(".timeline-year").first).to_have_text("2014–2020")
             expect(page.locator("h1")).to_contain_text("decisions meet")
             # Decision-first links, real content, and user motion control.
             expect(page.locator('.route-bridge__choices a')).to_have_count(3)

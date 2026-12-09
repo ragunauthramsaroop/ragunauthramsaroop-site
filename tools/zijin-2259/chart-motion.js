@@ -146,6 +146,31 @@ const money=n=>Number.isFinite(n)?(n<0?"−":"")+"HK$"+hkd.format(Math.abs(n)).r
 const put=(id,v)=>{const el=$(id);if(el)el.textContent=v};
 const num=e=>e&&e.value.trim()!==""?Number(e.value):NaN;
 let observation=null,dailyFailed=false,intradayFailed=false;
+const storageKey="zgi.private.award.quantity.v1",save=$("chart-award-save");
+const validQty=n=>Number.isInteger(n)&&n>0&&n<=1e8;
+let saved=null;
+try{const raw=localStorage.getItem(storageKey);if(raw!==null&&validQty(Number(raw)))saved=Number(raw)}catch{}
+function showSaved(){
+ const locked=saved!==null;
+ qty.readOnly=shared.readOnly=locked;
+ save.setAttribute("aria-pressed",String(locked));
+ save.textContent=locked?"EDIT SAVED SHARES":"SAVE SHARES ON THIS DEVICE";
+ put("chart-award-save-status",locked?"Saved in this browser only. Edit or clear to remove.":"Optional device-only save. Avoid on shared devices.");
+}
+function forget(){
+ try{localStorage.removeItem(storageKey)}catch{put("chart-award-save-status","Unable to remove browser storage. Clear site data in browser settings.");return false}
+ saved=null;showSaved();return true;
+}
+function syncQuantity(value){
+ qty.value=shared.value=value;
+ shared.dispatchEvent(new Event("input",{bubbles:true}));
+}
+save.addEventListener("click",()=>{
+ if(saved!==null){if(forget())qty.focus();return}
+ const n=num(shared);
+ if(!validQty(n)){put("chart-award-save-status","Enter a valid whole-number quantity first.");qty.focus();return}
+ try{localStorage.setItem(storageKey,String(n));saved=n;showSaved()}catch{put("chart-award-save-status","Storage unavailable. Quantity stays in this tab.")}
+});
 const maxAge=()=>((window.ZGIResearchGate?.MAX_AGE_DAYS||7)*86400000);
 function render(){
  const isManual=mode==="manual";
@@ -159,6 +184,12 @@ function render(){
  const valid=Number.isInteger(n)&&n>0&&n<=1e8&&Number.isFinite(b)&&b>=0&&b<=1e6;
  const has=Number.isFinite(p)&&p>0&&p<=1e6;
  const v=valid&&has?n*(p-b):NaN;
+ const comparison=$("chart-award-market-comparison");
+ comparison.hidden=!isManual;
+ const marketN=num(shared),marketValid=validQty(marketN)&&Number.isFinite(b)&&b>=0&&b<=1e6;
+ const marketP=usable?observation.price:NaN;
+ put("chart-award-compare-payout",marketValid&&Number.isFinite(marketP)?usd(marketN*(marketP-b)):"—");
+ put("chart-award-compare-price",usable?money(marketP)+" · "+timeFmt.format(new Date(observation.ts))+" HKT":"Market comparison withheld: missing, archived or stale source.");
  put("chart-award-price",has?money(p):"—");put("chart-award-basis",money(b));
  put("chart-award-payout",valid?(has?(fxValid?usd(v):"Enter FX rate"):(isManual?"Enter stock price":"Awaiting price")):"Enter shares");
  put("chart-award-payout-hkd",valid&&has?money(v)+" equivalent":"—");
@@ -193,11 +224,12 @@ fxInput?.addEventListener("input",render);
 manualQty?.addEventListener("input",render);
 $("chart-award-manual-clear")?.addEventListener("click",()=>{manual.value="";manualQty.value="";render()});
 qty.value=shared.value;
-qty.addEventListener("input",()=>{shared.value=qty.value;shared.dispatchEvent(new Event("input",{bubbles:true}));render()});
-shared.addEventListener("input",()=>{if(qty.value!==shared.value)qty.value=shared.value;render()});
+qty.addEventListener("input",()=>{syncQuantity(saved===null?qty.value:String(saved));render()});
+shared.addEventListener("input",()=>{if(saved!==null)shared.value=String(saved);if(qty.value!==shared.value)qty.value=shared.value;render()});
 for(const e of [strike,charge])e.addEventListener("input",render);
-$("reset-model")?.addEventListener("click",()=>{qty.value=shared.value;if(manual)manual.value="";if(manualQty)manualQty.value="";render()});
-$("chart-award-clear")?.addEventListener("click",()=>{qty.value="";shared.value="";shared.dispatchEvent(new Event("input",{bubbles:true}));render()});
+$("reset-model")?.addEventListener("click",()=>{if(forget())syncQuantity("");else if(saved!==null)syncQuantity(String(saved));if(manual)manual.value="";if(manualQty)manualQty.value="";render()});
+$("chart-award-clear")?.addEventListener("click",()=>{if(forget()){syncQuantity("");render()}});
+showSaved();if(saved!==null)syncQuantity(String(saved));
 document.addEventListener("zgi:chart",e=>{
  const d=e.detail;if(!d||d.interval!=="15m"||d.archive)return;
  const last=d.bars?.[d.bars.length-1];if(!last)return;

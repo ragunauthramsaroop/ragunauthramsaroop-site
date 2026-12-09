@@ -79,10 +79,26 @@ legacy_claims = {
     "Two group-level Advanced Individual awards",
     "A+ / A / A performance ratings",
 }
+# Historical role titles are allowed only in the two dated career histories,
+# never as undated current-role claims or on the other canonical pages.
+dated_history = {
+    "executive-profile/index.html": {
+        "Administration Secretary": "<time>2020–2021</time><div><h3>Administration Secretary</h3>",
+        "Liaison Superintendent": "<time>2021–2023</time><div><h3>Liaison Superintendent</h3>",
+    },
+    "leadership/index.html": {
+        "Administration Secretary": "Administration Secretary · 2020–2021",
+        "Liaison Superintendent": "Liaison Superintendent · 2021–2023",
+    },
+}
 for rel in canonical_pages:
     s = text(rel)
     for claim in legacy_claims:
-        if claim in s:
+        expected = dated_history.get(rel, {}).get(claim)
+        if expected:
+            if s.count(expected) != 1 or s.count(claim) != 1:
+                fail(f"missing or ambiguous dated career history in {rel}: {claim}")
+        elif claim in s:
             fail(f"legacy public claim in {rel}: {claim}")
 
 profile = text("executive-profile/index.html")

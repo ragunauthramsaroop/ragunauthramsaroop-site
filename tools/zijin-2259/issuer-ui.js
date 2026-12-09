@@ -50,7 +50,7 @@ function saveBrief(){
  const text=Registry.plainBrief(data);
  const blob=new Blob([text+"\n"],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="zijin-2259-official-filing-brief-2026-11-23.txt";
+ a.href=url;a.download="zijin-2259-official-filing-brief-"+Registry.REGISTRY_DATE+".txt";
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  status.textContent="Source-only brief exported locally. This register is curated, not a live disclosure feed.";
@@ -61,7 +61,7 @@ $("issuer-shares-issued").textContent="+"+integer.format(capital.issued);
 $("issuer-shares-closing").textContent=integer.format(capital.closing);
 $("issuer-shares-percent").textContent="+"+capital.issuedPctOfOpening.toFixed(4)+"%";
 $("issuer-grant-participants").textContent=integer.format(capital.awardParticipants)+" SELECTED PARTICIPANTS";
-$("issuer-verified-at").textContent="Curated "+Registry.REGISTRY_DATE+" · Official filings to 13 Nov";
+$("issuer-verified-at").textContent="Curated "+Registry.REGISTRY_DATE+" · Official filings to "+Registry.records[0].date+" · Capital confirmed "+capital.confirmedThrough;
 $("issuer-record-link").href=Registry.OFFICIAL_REGISTER;
 input.addEventListener("input",render);
 input.addEventListener("keydown",e=>{if(e.key==="Escape"){input.value="";render();}});
