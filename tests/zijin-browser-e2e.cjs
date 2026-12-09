@@ -163,6 +163,20 @@ async function run(){
     assert.equal(coverDisplayed,coverExpected,'whole share sales must fund entered fees as well as purchase');
     await page.locator('#charge').fill('0');
   });
+  await check('Chart award manual scenario preserves market observation and uses independent quantity',async()=>{
+    await page.locator('#chart-award-shares').fill('100');
+    await page.locator('#chart-award-mode-manual').click();
+    await page.locator('#chart-award-manual-shares').fill('200');
+    await page.locator('#chart-award-manual-price').fill('120');
+    await page.locator('#chart-award-fx').fill('7.8');
+    assert.match(await page.locator('#chart-award-payout').textContent(),/833\.85/);
+    assert.match(await page.locator('#chart-award-cost').textContent(),/2,243\.08/);
+    assert.match(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+    assert.equal(await page.locator('#shares').inputValue(),'100');
+    await page.locator('#chart-award-mode-market').click();
+    assert.equal(await page.locator('#chart-award-shares').inputValue(),'100');
+    assert.doesNotMatch(await page.locator('#chart-award-source').textContent(),/MANUAL SCENARIO/);
+  });
   await check('Private eligibility screening responds to ROE and employment conditions',async()=>{
     await page.locator('#elig-roe-2026').fill('15');
     await page.locator('#elig-roe-2027').fill('15');
