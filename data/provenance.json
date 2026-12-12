@@ -1,5 +1,5 @@
 {
-  "generated": "11 December 2026",
+  "generated": "12 December 2026",
   "algorithm": "SHA-256",
   "resources": [
     {
@@ -112,9 +112,9 @@
     },
     {
       "path": "/data/guyana-live.json",
-      "sha256": "fc0d7e79f1cc4af5805b4b210a175420c92eb98c24bacffe93182a3224e4ee76",
-      "bytes": 1907,
-      "generated": "11 December 2026"
+      "sha256": "c193f972caf5cbe2a805606f63e7405ad030565644a71d1b09f7fc4c2510ebc2",
+      "bytes": 1689,
+      "generated": "12 December 2026"
     },
     {
       "path": "/data/source-sources.json",
@@ -148,9 +148,9 @@
     },
     {
       "path": "/api/v1/guyana.json",
-      "sha256": "fc0d7e79f1cc4af5805b4b210a175420c92eb98c24bacffe93182a3224e4ee76",
-      "bytes": 1907,
-      "generated": "11 December 2026"
+      "sha256": "c193f972caf5cbe2a805606f63e7405ad030565644a71d1b09f7fc4c2510ebc2",
+      "bytes": 1689,
+      "generated": "12 December 2026"
     },
     {
       "path": "/api/v1/methodology.json",
@@ -172,9 +172,9 @@
     },
     {
       "path": "/api/v1/sources.json",
-      "sha256": "dc89357b8d83878e828c719d37bb66c57c8b0c937807ee15a79e8fde423cb694",
+      "sha256": "94360618a7e55006e021c3b6ad6b7db492783a9c37c86794a73da6aa5be6eebc",
       "bytes": 5413,
-      "generated": "11 December 2026"
+      "generated": "12 December 2026"
     },
     {
       "path": "/index.html",
@@ -196,9 +196,9 @@
     },
     {
       "path": "/data/source-monitor.json",
-      "sha256": "dc89357b8d83878e828c719d37bb66c57c8b0c937807ee15a79e8fde423cb694",
+      "sha256": "94360618a7e55006e021c3b6ad6b7db492783a9c37c86794a73da6aa5be6eebc",
       "bytes": 5413,
-      "generated": "11 December 2026"
+      "generated": "12 December 2026"
     },
     {
       "path": "/public-record/index.html",
