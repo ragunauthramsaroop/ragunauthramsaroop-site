@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T04:44:20+00:00",
+  "generated": "2026-12-16T19:54:38+00:00",
   "metrics": [
     {
       "label": "Population",
@@ -10,22 +10,22 @@
     },
     {
       "label": "Exports (FOB)",
-      "value": "US$ 16 bn",
-      "period": "January - June 2026 Provisional",
+      "value": "US$ 25 bn",
+      "period": "January - September 2026 Provisional",
       "unit": "USD",
       "source": "https://statisticsguyana.gov.gy/"
     },
     {
       "label": "Imports (CIF)",
-      "value": "US$ 5 bn",
-      "period": "January - June 2026 Provisional",
+      "value": "US$ 10 bn",
+      "period": "January - September 2026 Provisional",
       "unit": "USD",
       "source": "https://statisticsguyana.gov.gy/"
     },
     {
       "label": "Monthly average exchange mid-rate",
-      "value": "G$ 224",
-      "period": "June 2026",
+      "value": "G$ 225",
+      "period": "September 2026",
       "unit": "GYD reference",
       "source": "https://statisticsguyana.gov.gy/"
     },
