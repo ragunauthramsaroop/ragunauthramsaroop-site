@@ -48,9 +48,18 @@ export function validateMarket(data,symbol,currency,now=Date.now()){
   throw Error('Market observation stale, future dated or inconsistent');
  return symbol+' '+currency+' delayed bar '+new Date(asOf).toISOString();
 }
-export function validateIssuerRegistry(source){
+function validRegistryDate(source,now){
+ const declarations=[...source.matchAll(/\bconst\s+REGISTRY_DATE\s*=\s*"([^"]*)"\s*;/g)];
+ if(declarations.length!==1)return false;
+ const date=declarations[0][1];
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+ const timestamp=Date.parse(date+'T00:00:00Z');
+ return Number.isFinite(timestamp)&&new Date(timestamp).toISOString().slice(0,10)===date&&
+  date>='2026-11-23'&&timestamp<=now;
+}
+export function validateIssuerRegistry(source,now=Date.now()){
  if(typeof source!=='string'||!source.includes('ZGIIssuerRegistry')||
-    !source.includes('REGISTRY_DATE="2026-11-23"')||
+    !validRegistryDate(source,now)||
     !source.includes('2026111201384.pdf')||
     !source.includes('2026111300646.pdf')||
     !source.includes('https://www1.hkexnews.hk')||
