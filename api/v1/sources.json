@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-22T17:31:33+00:00",
+  "generated": "2026-12-23T17:13:44+00:00",
   "sources": [
     {
       "name": "Guyana Bureau of Statistics",
       "url": "https://statisticsguyana.gov.gy/",
       "category": "economy",
       "note": "National statistics and headline indicators.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -18,9 +18,9 @@
       "url": "https://www.ggmc.gov.gy/",
       "category": "mining",
       "note": "Mining regulation, geoscience and mineral data.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "http_status": 200,
       "sha256": "5aca012614c05507c0e8db82c4bba9be0829716d3627c6e814ab0e2bc62acd00",
       "content_length": 409474
@@ -30,21 +30,21 @@
       "url": "https://gea.gov.gy/",
       "category": "energy",
       "note": "Energy policy, licensing, statistics and renewable-energy information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
       "changed": true,
       "http_status": 200,
-      "sha256": "4ed4e9beeef1503d2d41bccaa6b7140c6d49372680c0e4484aa3e6186898a6eb",
-      "content_length": 98794
+      "sha256": "cfa5037e876639fcbc10c285b3ff0b977404635d5d96089cdf598f41d95d2b05",
+      "content_length": 98856
     },
     {
       "name": "Guyana Ministry of Finance",
       "url": "https://finance.gov.gy/",
       "category": "fiscal",
       "note": "Budget, mid-year reports and fiscal information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "http_status": 200,
       "sha256": "6edab4fb0b44d085f8dbc39c6b2c3ced83f2b470fb678dc4cefc0c460ac7d768",
       "content_length": 115819
@@ -54,7 +54,7 @@
       "url": "https://api.worldbank.org/v2/country/GUY?format=json",
       "category": "international-data",
       "note": "International development indicator source.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -66,41 +66,43 @@
       "url": "https://epaguyana.org/",
       "category": "environment",
       "note": "Environmental authorization, assessment and compliance information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
-      "status": "error",
+      "checked_at": "2026-12-23T17:13:44+00:00",
+      "status": "ok",
       "changed": false,
-      "error": "HTTPSConnectionPool(host='epaguyana.org', port=443): Read timed out. (read timeout=25)"
+      "http_status": 200,
+      "sha256": "5c8771f5a2acec19ad3510e9fadb5d60fc4c5b5a75e64eaca4fc7129dbc5d76d",
+      "content_length": 1712959
     },
     {
       "name": "Guyana Power and Light",
       "url": "https://gplinc.com/",
       "category": "energy",
       "note": "Electricity utility, service and grid information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
-      "changed": true,
+      "changed": false,
       "http_status": 200,
       "sha256": "3d1fb61ca03650a9eb18f7d60a342d3867d998b30a85465c44715809b524d242",
-      "content_length": 49429
+      "content_length": 47193
     },
     {
       "name": "Guyana Revenue Authority",
       "url": "https://www.gra.gov.gy/",
       "category": "revenue",
       "note": "Taxation, customs and revenue administration information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "http_status": 200,
-      "sha256": "9aa39125cad6e79ef3abf030b9eec696cda9f7608d3ea8c5dfa45c81c4c92231",
-      "content_length": 358875
+      "sha256": "ef34bce336be3a8f260186ceb9e92e40c9b103a2da576c90f05e0a9ba78efcc1",
+      "content_length": 358812
     },
     {
       "name": "Guyana National Bureau of Standards",
       "url": "https://gnbsgy.org/",
       "category": "standards",
       "note": "Standards, metrology and conformity services.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -112,7 +114,7 @@
       "url": "https://gcaa-gy.org/",
       "category": "aviation",
       "note": "Civil aviation regulation and oversight information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "error",
       "changed": false,
       "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
@@ -122,7 +124,7 @@
       "url": "https://mopw.gov.gy/",
       "category": "infrastructure",
       "note": "Public works and transport infrastructure information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -134,10 +136,10 @@
       "url": "https://goinvest.gov.gy/",
       "category": "investment",
       "note": "Investment facilitation and investor information.",
-      "checked_at": "2026-12-22T17:31:33+00:00",
+      "checked_at": "2026-12-23T17:13:44+00:00",
       "status": "error",
       "changed": false,
-      "error": "HTTPSConnectionPool(host='goinvest.gov.gy', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='goinvest.gov.gy', port=443) at 0x7fa047c9b320>, 'Connection to goinvest.gov.gy timed out. (connect"
+      "error": "HTTPSConnectionPool(host='goinvest.gov.gy', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='goinvest.gov.gy', port=443) at 0x7f1677494f80>, 'Connection to goinvest.gov.gy timed out. (connect"
     }
   ]
 }
