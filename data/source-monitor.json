@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-27T16:57:04+00:00",
+  "generated": "2026-12-28T20:48:07+00:00",
   "sources": [
     {
       "name": "Guyana Bureau of Statistics",
       "url": "https://statisticsguyana.gov.gy/",
       "category": "economy",
       "note": "National statistics and headline indicators.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -18,43 +18,43 @@
       "url": "https://www.ggmc.gov.gy/",
       "category": "mining",
       "note": "Mining regulation, geoscience and mineral data.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "http_status": 200,
-      "sha256": "5aca012614c05507c0e8db82c4bba9be0829716d3627c6e814ab0e2bc62acd00",
-      "content_length": 409474
+      "sha256": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "content_length": 12009
     },
     {
       "name": "Guyana Energy Agency",
       "url": "https://gea.gov.gy/",
       "category": "energy",
       "note": "Energy policy, licensing, statistics and renewable-energy information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": true,
       "http_status": 200,
-      "sha256": "a35f8c84f44d0dff335f20ee24fdd8e83b7c6c0c00fb31e465f2ff7bea79af09",
-      "content_length": 98779
+      "sha256": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "content_length": 13404
     },
     {
       "name": "Guyana Ministry of Finance",
       "url": "https://finance.gov.gy/",
       "category": "fiscal",
       "note": "Budget, mid-year reports and fiscal information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "http_status": 200,
-      "sha256": "6edab4fb0b44d085f8dbc39c6b2c3ced83f2b470fb678dc4cefc0c460ac7d768",
-      "content_length": 115819
+      "sha256": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "content_length": 13408
     },
     {
       "name": "World Bank Guyana indicators",
       "url": "https://api.worldbank.org/v2/country/GUY?format=json",
       "category": "international-data",
       "note": "International development indicator source.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -66,43 +66,43 @@
       "url": "https://epaguyana.org/",
       "category": "environment",
       "note": "Environmental authorization, assessment and compliance information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
       "sha256": "bc2efc923a14ef2a698fc0911ff187b53d43558c6bffb5f665536f823c256e28",
-      "content_length": 1712601
+      "content_length": 1712610
     },
     {
       "name": "Guyana Power and Light",
       "url": "https://gplinc.com/",
       "category": "energy",
       "note": "Electricity utility, service and grid information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
       "sha256": "3d1fb61ca03650a9eb18f7d60a342d3867d998b30a85465c44715809b524d242",
-      "content_length": 47193
+      "content_length": 45264
     },
     {
       "name": "Guyana Revenue Authority",
       "url": "https://www.gra.gov.gy/",
       "category": "revenue",
       "note": "Taxation, customs and revenue administration information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
-      "changed": false,
+      "changed": true,
       "http_status": 200,
-      "sha256": "ef34bce336be3a8f260186ceb9e92e40c9b103a2da576c90f05e0a9ba78efcc1",
-      "content_length": 358812
+      "sha256": "ca536c19cecf34d136cd061ff6bce391f66dc9d12628277e75a6fa72db8099fa",
+      "content_length": 358309
     },
     {
       "name": "Guyana National Bureau of Standards",
       "url": "https://gnbsgy.org/",
       "category": "standards",
       "note": "Standards, metrology and conformity services.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -114,17 +114,19 @@
       "url": "https://gcaa-gy.org/",
       "category": "aviation",
       "note": "Civil aviation regulation and oversight information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
-      "status": "error",
+      "checked_at": "2026-12-28T20:48:07+00:00",
+      "status": "ok",
       "changed": false,
-      "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+      "http_status": 200,
+      "sha256": "a306805b06db5d105610e0a37ae33cad6ab06de46a88d1052993984b23d14d71",
+      "content_length": 35684
     },
     {
       "name": "Ministry of Public Works",
       "url": "https://mopw.gov.gy/",
       "category": "infrastructure",
       "note": "Public works and transport infrastructure information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "ok",
       "changed": false,
       "http_status": 200,
@@ -136,10 +138,10 @@
       "url": "https://goinvest.gov.gy/",
       "category": "investment",
       "note": "Investment facilitation and investor information.",
-      "checked_at": "2026-12-27T16:57:04+00:00",
+      "checked_at": "2026-12-28T20:48:07+00:00",
       "status": "error",
       "changed": false,
-      "error": "HTTPSConnectionPool(host='goinvest.gov.gy', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='goinvest.gov.gy', port=443) at 0x7fd7592f4c20>, 'Connection to goinvest.gov.gy timed out. (connect"
+      "error": "HTTPSConnectionPool(host='goinvest.gov.gy', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='goinvest.gov.gy', port=443) at 0x7f1b78048b00>, 'Connection to goinvest.gov.gy timed out. (connect"
     }
   ]
 }
